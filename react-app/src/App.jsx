@@ -8,20 +8,21 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
-  const [stateTimeout, setStateTimeout] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const timeout = function(milliSecs) {
     return new Promise((resolve, reject)=>{
       setTimeout( ()=>resolve('timeout completed'), milliSecs)
+      console.log("ds")
     })
   }
 
   const handleTimeoutClick = () => {
-    setStateTimeout(true)
+    setLoading(true)
     timeout(2000)
     .then(console.log("wd"))
-    .then(setStateTimeout(false))
-    
+    .catch(console.warn)
+    .finally(() => setLoading(false))
   }
 
   return (
@@ -36,11 +37,9 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        <button onClick={handleTimeoutClick}>
-          Timeout now
-        </button>
+        {!loading ?? <button onClick={handleTimeoutClick}>Timeout now</button>}
         
-        {stateTimeout === true ? <Spinner /> : ""}
+        {loading ?? <Spinner />}
       </div>
     </>
   )
