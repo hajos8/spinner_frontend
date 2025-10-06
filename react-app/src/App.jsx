@@ -8,15 +8,20 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [stateTimeout, setStateTimeout] = useState(false)
 
-  const timeout = async function(milliSecs) {
+  const timeout = function(milliSecs) {
     return new Promise((resolve, reject)=>{
       setTimeout( ()=>resolve('timeout completed'), milliSecs)
     })
   }
 
   const handleTimeoutClick = () => {
-
+    setStateTimeout(true)
+    timeout(2000)
+    .then(console.log("wd"))
+    .then(setStateTimeout(false))
+    
   }
 
   return (
@@ -35,7 +40,7 @@ function App() {
           Timeout now
         </button>
         
-        <Spinner />
+        {stateTimeout === true ? <Spinner /> : ""}
       </div>
     </>
   )
