@@ -13,14 +13,12 @@ function App() {
   const timeout = function(milliSecs) {
     return new Promise((resolve, reject)=>{
       setTimeout( ()=>resolve('timeout completed'), milliSecs)
-      console.log("ds")
     })
   }
 
   const handleTimeoutClick = () => {
     setLoading(true)
     timeout(2000)
-    .then(console.log("wd"))
     .catch(console.warn)
     .finally(() => setLoading(false))
   }
@@ -37,9 +35,9 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       <div className="card">
-        {!loading ?? <button onClick={handleTimeoutClick}>Timeout now</button>}
-        
-        {loading ?? <Spinner />}
+        {!loading ? <button onClick={handleTimeoutClick}>Timeout now</button> : null}
+
+        {loading ? <Spinner /> : null}
       </div>
     </>
   )
